@@ -115,6 +115,19 @@ h3 { margin: 0 0 8px; font-size: 1.1rem; }
 
 .note a { color: var(--accent2); }
 
+/* Para arquitetos */
+.section-lead { color: var(--muted); max-width: 680px; margin: -10px 0 26px; font-size: 1.05rem; }
+.card-text { color: var(--muted); margin: 0; }
+.arq-sub { margin: 36px 0 14px; font-size: 1.05rem; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.steps li {
+  counter-increment: step; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 0.8rem; }
+.steps li span { color: var(--muted); font-size: 0.93rem; }
+#arquitetos .note { margin: 14px 0 24px; max-width: 680px; }
+
 /* Trajetória e formação */
 .when { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
 .org { color: var(--muted); margin: 0 0 8px; font-size: 0.95rem; }

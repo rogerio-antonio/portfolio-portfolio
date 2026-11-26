@@ -15,7 +15,7 @@
   // Animações de entrada ao rolar
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if ('IntersectionObserver' in window && !reduce) {
-    var targets = document.querySelectorAll('.hero > *, .section > h2, .about-grid p, .timeline li, .card, .company-grid > *, .pubs li, .contact p, .contact .cta');
+    var targets = document.querySelectorAll('.hero > *, .section > h2, .about-grid p, .timeline li, .steps li, .section-lead, .card, .company-grid > *, .pubs li, .contact p, .contact .cta');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
