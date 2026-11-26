@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonstração 3D: volume de pilha — Rogério Antônio de Oliveira</title>
+  <meta name="description" content="Demonstração interativa, com dados simulados, do cálculo de volume de pilhas e de como a superfície de base muda o resultado.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Principal">
+      <a class="brand" href="index.html">RO<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#droneiros">← Voltar ao portfólio</a></li>
+      </ul>
+      <div class="controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container demo">
+    <p class="eyebrow">Demonstração</p>
+    <h1 class="demo-title">Volume de pilha</h1>
+    <p class="section-lead">Duas pilhas sobre um terreno inclinado, medidas por fotogrametria. Troque a superfície de base e veja o volume mudar: é por isso que o relatório sempre informa qual base foi usada.</p>
+
+    <div class="demo-banner" role="note">
+      <strong>Dados simulados.</strong> A superfície foi gerada por computador. Não é um levantamento real, e os volumes abaixo não representam nenhuma pilha existente. O "volume verdadeiro" só existe aqui, porque eu criei as pilhas. Em campo ele é desconhecido.
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Superfície de base">
+      <div class="seg" role="group" aria-label="Método da base">
+        <button type="button" id="mode-plane" aria-pressed="true">Plano inclinado ajustado</button>
+        <button type="button" id="mode-flat" aria-pressed="false">Plano horizontal na menor cota</button>
+        <button type="button" id="mode-true" aria-pressed="false">Terreno original (só simulação)</button>
+      </div>
+    </div>
+    <div class="toolbar" role="group" aria-label="Opções da visualização">
+      <label class="slider">Ignorar alturas menores que <output id="thr-out">0,10 m</output>
+        <input type="range" id="thr" min="0" max="0.5" step="0.05" value="0.1" aria-label="Altura mínima considerada, em metros">
+      </label>
+      <button type="button" class="toggle" id="toggle-base" aria-pressed="true">Mostrar base</button>
+      <button type="button" class="toggle" id="toggle-rotate" aria-pressed="false">Girar</button>
+      <button type="button" class="toggle" id="reset-view">Reiniciar vista</button>
+    </div>
+
+    <div id="viewer" class="viewer" role="img" aria-label="Nuvem de pontos 3D simulada de duas pilhas sobre um terreno inclinado">
+      <p id="viewer-error" class="viewer-error" hidden></p>
+    </div>
+    <p class="note">Pontos coloridos são a pilha, pela altura acima da base. Os discos laranja mostram a superfície de base usada. Arraste para girar e role para aproximar.</p>
+
+    <h2 class="demo-h2">Resultado <span class="sim-tag">simulado</span></h2>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span>Volume calculado</span><strong id="s-vol">—</strong><small>m³</small></div>
+      <div class="stat"><span>Área da base</span><strong id="s-area">—</strong><small>m²</small></div>
+      <div class="stat"><span>Altura máxima</span><strong id="s-hmax">—</strong><small>m</small></div>
+      <div class="stat"><span>Volume verdadeiro</span><strong id="s-true">—</strong><small>m³ (só na simulação)</small></div>
+      <div class="stat"><span>Diferença</span><strong id="s-diff">—</strong><small>em relação ao verdadeiro</small></div>
+    </div>
+
+    <h2 class="demo-h2">A mesma pilha, três bases</h2>
+    <div class="table-wrap">
+      <table class="trees modes">
+        <thead>
+          <tr><th>Base usada</th><th>Volume (m³)</th><th>Diferença</th></tr>
+        </thead>
+        <tbody id="modes-body"></tbody>
+      </table>
+    </div>
+    <p class="note">Os números mudam com o controle de altura mínima. Em campo, a base é combinada com o cliente e fica registrada no relatório, junto com a tolerância do levantamento.</p>
+
+    <div class="cta demo-cta">
+      <a class="btn primary" href="mailto:rogerio.oliveira@ufv.br?subject=Volume%20de%20pilha%20-%20processamento">Pedir orçamento de volume</a>
+      <a class="btn" href="index.html#droneiros">Ver os serviços</a>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> Rogério Antônio de Oliveira</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/demo-volume.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

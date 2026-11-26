@@ -59,6 +59,21 @@
 .trees td:first-child { font-family: var(--mono); color: var(--accent); }
 .demo-cta { margin: 32px 0; }
 
+/* Demo de volume */
+.slider { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+.slider output { font-family: var(--mono); color: var(--accent); min-width: 5ch; }
+.slider input[type="range"] { accent-color: var(--accent); width: 160px; }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 8px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+}
+.stat span { color: var(--muted); font-size: 0.82rem; }
+.stat strong { font-family: var(--mono); font-size: 1.6rem; color: var(--accent); line-height: 1.2; }
+.stat small { color: var(--muted); font-size: 0.78rem; }
+.modes td:first-child { font-family: inherit; color: var(--text); }
+.modes th:first-child, .modes td:first-child { text-align: left; }
+
 @media (max-width: 760px) {
   .nav-links { display: flex; }
   .demo { padding-top: 32px; }
