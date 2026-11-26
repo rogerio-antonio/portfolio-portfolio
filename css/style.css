@@ -126,7 +126,7 @@ h3 { margin: 0 0 8px; font-size: 1.1rem; }
 }
 .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 0.8rem; }
 .steps li span { color: var(--muted); font-size: 0.93rem; }
-#arquitetos .note { margin: 14px 0 24px; max-width: 680px; }
+#arquitetos .note, #droneiros .note { margin: 14px 0 24px; max-width: 680px; }
 
 /* Trajetória e formação */
 .when { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
