@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonstração 3D: terreno com árvores marcadas — Rogério Antônio de Oliveira</title>
+  <meta name="description" content="Demonstração interativa, com dados simulados, de uma nuvem de pontos de terreno com árvores marcadas e medidas.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Principal">
+      <a class="brand" href="index.html">RO<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#arquitetos">← Voltar ao portfólio</a></li>
+      </ul>
+      <div class="controls">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container demo">
+    <p class="eyebrow">Demonstração</p>
+    <h1 class="demo-title">Terreno com árvores marcadas</h1>
+    <p class="section-lead">Exemplo do que um arquiteto recebe: o lote em nuvem de pontos, com cada árvore localizada e medida. Gire, aproxime e clique em uma árvore da tabela para vê-la no modelo.</p>
+
+    <div class="demo-banner" role="note">
+      <strong>Dados simulados.</strong> Esta nuvem de pontos foi gerada por computador para mostrar o formato da entrega. Não é um levantamento real, e as medidas abaixo não representam nenhum terreno existente.
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Controles da visualização">
+      <div class="seg" role="group" aria-label="Cor dos pontos">
+        <button type="button" id="mode-height" aria-pressed="true">Por altura</button>
+        <button type="button" id="mode-natural" aria-pressed="false">Cor natural</button>
+      </div>
+      <button type="button" class="toggle" id="toggle-markers" aria-pressed="true">Marcar árvores</button>
+      <button type="button" class="toggle" id="toggle-rotate" aria-pressed="false">Girar</button>
+      <button type="button" class="toggle" id="reset-view">Reiniciar vista</button>
+    </div>
+
+    <div id="viewer" class="viewer" role="img" aria-label="Nuvem de pontos 3D simulada de um terreno com árvores marcadas">
+      <div id="labels" class="labels" aria-hidden="true"></div>
+      <p id="viewer-error" class="viewer-error" hidden></p>
+    </div>
+    <p class="note">Arraste para girar, role para aproximar e arraste com o botão direito para mover.</p>
+
+    <h2 class="demo-h2">Inventário das árvores <span class="sim-tag">simulado</span></h2>
+    <p id="summary" class="section-lead"></p>
+    <div class="table-wrap">
+      <table class="trees">
+        <thead>
+          <tr><th>ID</th><th>Altura (m)</th><th>Copa (m)</th><th>X (m)</th><th>Y (m)</th></tr>
+        </thead>
+        <tbody id="tree-rows"></tbody>
+      </table>
+    </div>
+    <p class="note">X e Y são distâncias relativas ao centro do lote simulado. A copa é o diâmetro médio.</p>
+
+    <div class="cta demo-cta">
+      <a class="btn primary" href="mailto:rogerio.oliveira@ufv.br?subject=Or%C3%A7amento%20para%20arquitetura">Pedir orçamento para o meu terreno</a>
+      <a class="btn" href="index.html#arquitetos">Ver os serviços</a>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> Rogério Antônio de Oliveira</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
